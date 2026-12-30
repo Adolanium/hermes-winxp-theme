@@ -7,10 +7,40 @@ const rows=home.locator('button.settings-home-row')
 const errors=[]
 const searches=new Set()
 page.on('pageerror',error=>errors.push(error.message))
+async function checkSegments(name){
+ const controls=page.locator('[data-xp-caption] [data-slot=segmented-control]:visible')
+ const issues=await controls.evaluateAll(groups=>{
+   const errors=[]
+   const rect=el=>el.getBoundingClientRect()
+   const near=(a,b)=>Math.abs(a-b)<.6
+   for(const group of groups){
+     const frame=rect(group)
+     const buttons=[...group.querySelectorAll(':scope > button')].filter(el=>el.offsetWidth)
+     const search=group.closest('.catalog-toolbar-main')?.querySelector('[data-slot=search-field]')
+     if(search && (!near(frame.top,rect(search).top)||!near(frame.bottom,rect(search).bottom)))
+       errors.push('Filter height differs from search')
+     for(const [i,b] of buttons.entries()){
+       const r=rect(b), s=getComputedStyle(b)
+       if(!near(r.top,frame.top+1)||!near(r.bottom,frame.bottom-1))
+         errors.push([b.textContent,'uneven height',r.height,frame.height])
+       if(s.borderBlockWidth!=='0px'||s.borderInlineEndWidth!=='0px'||s.borderInlineStartWidth!==(i?'1px':'0px'))
+         errors.push([b.textContent,'extra border',s.borderWidth])
+     }
+     const boxes=buttons.map(rect).sort((a,b)=>a.left-b.left)
+     for(const [i,b] of boxes.entries()){
+       if(!near(b.left,i?boxes[i-1].right:frame.left+1))errors.push([group.textContent,'gap between buttons'])
+     }
+     if(boxes.length&&!near(boxes.at(-1).right,frame.right-1))errors.push([group.textContent,'trailing gap'])
+   }
+   return errors
+ })
+ assert.deepEqual(issues,[],name+' segmented controls')
+}
 async function shot(name){
  await page.mouse.move(1,1)
  await page.waitForTimeout(400)
  assert.equal(await page.getByText('Something broke in the interface').count(),0,name)
+ await checkSegments(name)
  const fields=await page.locator(':is(.conn-search,[data-slot=search-field],[data-slot=command-input-wrapper]):visible input:visible').evaluateAll(inputs=>inputs.map(input=>{
    const box=input.parentElement, icon=box.querySelector('svg')
    const bounds=el=>el.getBoundingClientRect()
@@ -109,6 +139,17 @@ try {
    await nav.click()
    await shot(label.replaceAll(' ','-'))
    if(label==='Hermes Market'){
+    const buttons=page.locator('.catalog-quick-filters [data-slot=segmented-control] > button')
+    const bounds=()=>buttons.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()))
+    const initial=await bounds()
+    assert.equal(initial.length,2)
+    await buttons.last().click()
+    await shot('market-installed')
+    assert.equal(await buttons.last().getAttribute('aria-pressed'),'true')
+    assert.deepEqual(await bounds(),initial)
+    await buttons.first().press('Space')
+    assert.equal(await buttons.first().getAttribute('aria-pressed'),'true')
+    assert.deepEqual(await bounds(),initial)
     await page.getByRole('button',{name:'Install from Git'}).first().click()
     await shot('install')
     await page.keyboard.press('Escape')

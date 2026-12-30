@@ -400,14 +400,35 @@ const customCSS = `:root[data-shell=portal][data-hermes-theme=hermes-xp] {
     .portal-page-sticky-bar,.portal-page-sticky-row {background:var(--face) !important;box-shadow:none !important}
     .portal-page-tabs-list {gap:1px !important;align-items:flex-end;height:100%;border-bottom:1px solid #919b9c}
     .portal-page-tabs-indicator {display:none}
-    .portal-page-tabs-list > [role=tab],[data-slot=segmented-control] button {
+    .portal-page-tabs-list > [role=tab] {
       font:13px/18px var(--font); color:#121212 !important; letter-spacing:normal;
       padding:4px 11px !important;height:29px !important;border:1px solid #919b9c !important;
       background:linear-gradient(white,#e2e2da) !important;border-radius:4px 4px 0 0 !important;
       &:is([aria-selected=true],[aria-pressed=true]) {border-top:3px solid #f7b53e !important;background:white !important;border-bottom-color:white !important;height:32px !important}
       &:hover {border-top-color:#ed9d00 !important}
     }
-    [data-slot=segmented-control] {background:none !important;box-shadow:none !important;align-items:end;gap:1px;padding:0}
+    /* Toolbar filters are push buttons. One frame, one divider, no raised tab edges. */
+    [data-slot=segmented-control] {
+      --xp-divider:color-mix(in srgb,var(--ink) 72%,#919b9c);
+      border:1px solid var(--xp-divider) !important;border-radius:3px !important;
+      background:var(--face) !important;box-shadow:none !important;overflow:hidden;
+      align-items:stretch;gap:0 !important;padding:0 !important;
+      & > button {
+        height:auto !important;align-self:stretch;align-items:center;justify-content:center;
+        padding:0 12px !important;gap:6px;border:0 !important;border-radius:0 !important;
+        font:13px/18px var(--font);letter-spacing:normal;color:#121212 !important;
+        background:linear-gradient(#fff,#f8f8f5 30%,var(--face) 88%,#d7d3c4) !important;
+        box-shadow:inset 0 1px white !important;
+        & + button {border-inline-start:1px solid var(--xp-divider) !important}
+        &:is([aria-pressed=true],:enabled:active) {
+          color:var(--ink) !important;background:linear-gradient(var(--wash),#fff) !important;
+          box-shadow:inset 0 2px 3px #26354e4d !important;
+        }
+        &:enabled:hover:not([aria-pressed=true],:active) {box-shadow:inset 0 0 0 2px #ffc254 !important}
+        &:focus-visible {outline:1px dotted currentColor !important;outline-offset:-4px !important}
+        .catalog-count {color:inherit;line-height:inherit}
+      }
+    }
     [data-slot=empty-state],.library-card,.library-table-card,.agent-directory-card,.agent-overview-card,
     .routines-surface-card,.routines-runs-table-card,[data-catalog-card]:not([data-catalog-editorial-art]) {
       background-color:white !important;border-radius:2px !important;border:1px solid #9daac1 !important;box-shadow:none !important;
