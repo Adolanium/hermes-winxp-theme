@@ -40,7 +40,36 @@ Object.assign(icons,{
  docs:book,advanced:small(chip,1,1,.78)+small(wrench,8,7,.86),
  back:'<circle cx="24" cy="24" r="21" fill="url(#green)" stroke="#376e28"/><path fill="white" stroke="#4a9435" d="M9 24L24 10V20H38V28H24V38Z"/>'
 })
-export default Object.entries(icons).map(([key,art])=>{
+// Continuous strokes stay symmetric at fractional UI scales and when the
+// desktop is captured on a high-DPI display. All captions use the same bevel.
+function captionButton(start, face, edge, mark, ink = '#fff') {
+ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22">
+  <defs>
+   <radialGradient id="enamel" cx=".23" cy=".18" r=".97">
+    <stop stop-color="${start}"/><stop offset=".56" stop-color="${face}"/>
+    <stop offset=".83" stop-color="${face}"/><stop offset="1" stop-color="${edge}"/>
+   </radialGradient>
+   <linearGradient id="bevel" x2=".24" y2="1">
+    <stop stop-color="white" stop-opacity=".64"/><stop offset=".42" stop-color="white" stop-opacity=".04"/>
+    <stop offset="1" stop-color="${edge}" stop-opacity=".85"/>
+   </linearGradient>
+  </defs>
+  <rect x=".55" y=".55" width="20.9" height="20.9" rx="3.4" fill="url(#enamel)" stroke="white" stroke-width="1.1"/>
+  <rect x="1.65" y="1.65" width="18.7" height="18.7" rx="2.35" stroke="url(#bevel)" stroke-width="1.1" fill="none"/>
+  <path d="${mark}" stroke="${edge}" stroke-width="3" opacity=".5" transform="translate(0 .7)"/>
+  <path d="${mark}" stroke="${ink}" stroke-width="2.8"/>
+ </svg>`
+ return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+}
+const dash = 'M5 14.5h8'
+const captions = [
+ ['close',captionButton('#ffac85','#eb431d','#9a1908','M6 6l10 10M16 6L6 16')],
+ ['min-blue',captionButton('#92b5ff','#2768ee','#103596',dash)],
+ ['min-olive',captionButton('#e0e9bb','#8b9f60','#465629',dash)],
+ ['min-silver',captionButton('#fff','#bfc3d8','#737891',dash,'#303457')]
+].map(([key,value])=>`--xp-${key}-icon:${value};`).join('\n')
+
+export default captions+'\n'+Object.entries(icons).map(([key,art])=>{
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs>${defs}</defs>${art}</svg>`
  return `--icon-${key}:url("data:image/svg+xml,${encodeURIComponent(svg)}");`
 }).join('\n')

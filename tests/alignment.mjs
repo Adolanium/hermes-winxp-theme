@@ -63,6 +63,23 @@ async function check(name) {
         near('title control midpoint',middle(control),window.top+px(getComputedStyle(el).borderTopWidth)+17,1)
         fit(r(control),window,'title control')
       }
+      const buttons=all('.xp-window-buttons button,[data-slot=overlay-chrome-end] button',el).sort((a,b)=>r(a).x-r(b).x)
+      if(buttons.length!==2) failures.push(['caption controls',buttons.length])
+      for(const holder of all('.xp-window-buttons,[data-slot=overlay-chrome-end]',el)){
+        const s=getComputedStyle(holder)
+        if(s.backgroundColor!=='rgba(0, 0, 0, 0)'||s.backgroundImage!=='none') failures.push(['opaque caption backing',s.backgroundColor])
+      }
+      for(const button of buttons){
+        near('caption button width',r(button).width,22)
+        near('caption button height',r(button).height,22)
+        if(getComputedStyle(button).backgroundImage==='none') failures.push(['missing caption art',button.className])
+      }
+      if(buttons.length===2){
+        const [minimize,close]=buttons
+        near('gap reveals title bar',r(close).left-r(minimize).right,3)
+        near('caption button alignment',r(close).top,r(minimize).top)
+        if(getComputedStyle(minimize).backgroundImage===getComputedStyle(close).backgroundImage) failures.push(['identical caption buttons'])
+      }
       for(const child of all('.xp-explorer,.settings-home-row,.portal-page-header,.portal-page-breadcrumb,.global-settings-card,.agent-overview-card,.portal-page-tabs-list',el))fit(r(child),window,child.className)
       const side=q('.xp-explorer',el)
       if(side?.offsetWidth&&getComputedStyle(side).position==='absolute'){
@@ -112,6 +129,15 @@ try {
   await settings.click()
   await page.locator('[data-slot=settings-home]').waitFor()
   await check('control')
+  const close=page.locator('.xp-window-buttons .xp-close')
+  const original=await close.boundingBox()
+  await close.hover()
+  assert.deepEqual(await close.boundingBox(),original)
+  await page.mouse.move(680,760)
+  for(const color of ['olive','silver','blue']){
+    await page.evaluate(s=>document.documentElement.dataset.xpScheme=s,color)
+    await check('control-'+color)
+  }
   await page.locator('.xp-shortcut').first().click()
   await check('category')
   await page.locator('button.settings-home-row').filter({hasText:'Notifications'}).click()

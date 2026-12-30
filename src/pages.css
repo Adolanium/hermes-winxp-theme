@@ -19,11 +19,8 @@
     [data-slot=overlay-back] {width:24px !important;height:24px !important; background:var(--icon-back) center/contain no-repeat !important;border:0 !important;box-shadow:none !important}
     [data-slot=overlay-back] svg,[data-slot=overlay-chrome-end] button svg {display:none}
     [data-slot=overlay-chrome-end] {padding:0 !important;inset:6px 6px auto auto !important;z-index:7}
-    [data-slot=overlay-chrome-end] button {width:21px !important;height:21px !important;min-height:0 !important;padding:0 !important;background:var(--xp-close-icon) center/contain no-repeat !important;border:none !important;box-shadow:none !important}
     .xp-window-buttons {position:absolute;right:6px;top:6px;z-index:6;display:flex;gap:3px;-webkit-app-region:no-drag}
-    &:has([data-slot=overlay-chrome-end] button) .xp-window-buttons {right:30px}
-    .xp-minimize {width:21px;height:21px;background:XPICON(minimize) center/contain no-repeat}
-    .xp-window-buttons button:hover,[data-slot=overlay-chrome-end] button:hover {filter:brightness(1.18)}
+    &:has([data-slot=overlay-chrome-end] button) .xp-window-buttons {right:calc(9px + var(--xp-caption-size))}
     .portal-page-header-title h1 {font:bold 23px/30px "Trebuchet MS",var(--font) !important}
     .portal-page-header-description,[data-slot=page-description] {font:13px/18px var(--font) !important;color:#314260 !important;letter-spacing:normal}
     .portal-page-breadcrumb {font:12px/18px var(--font);padding:2px 6px;background:white;border:1px solid #7f9db9;color:#111}
@@ -209,9 +206,7 @@
     [data-slot=dialog-footer] button {min-width:78px;min-height:25px;height:26px !important}
   }
   :is([data-slot=dialog-close-button],.agent-sheet-close,.discovery-tray-header button) {
-    background:var(--xp-close-icon) center/contain no-repeat !important; height:21px !important;width:21px !important;
-    padding:0 !important;border:0 !important;box-shadow:none !important;top:5px !important;right:5px !important;
-    & > svg {display:none}
+    top:5px !important;right:5px !important;
   }
   [role=dialog]:has(.agent-sheet-header) {
     .agent-sheet-toprow {background:var(--luna);height:32px;padding:0 6px}
@@ -289,8 +284,7 @@
     .routines-sheet-scroll {padding:0 20px 24px !important}
     .routines-sheet-header {margin:0 -20px 14px;padding:0 !important;background:var(--luna)}
     [data-slot=sheet-title] {font:bold 15px/32px "Trebuchet MS",var(--font) !important;letter-spacing:normal;color:var(--caption);text-shadow:var(--shade);padding:0 34px 0 9px}
-    .sheet-close-button {position:absolute;inset:5px 6px auto auto !important; height:21px !important;width:21px !important;background:var(--xp-close-icon) center/contain no-repeat !important}
-    .sheet-close-button svg {display:none}
+    .sheet-close-button {position:absolute;inset:5px 6px auto auto !important}
     .routines-field legend {font:bold 13px var(--font);color:var(--ink)}
     .routines-tiles > * {border-radius:3px !important;background:white;border:1px solid #7f9db9}
     .routines-tiles > :is([aria-pressed=true],[aria-checked=true]) {background:var(--wash);border:1px solid var(--frame)}

@@ -1,11 +1,12 @@
 :root[data-shell=portal][data-hermes-theme=hermes-xp] {
   /*icons*/
-  --xp-close-icon:XPICON(close);
+  --xp-caption-size:22px;
   color-scheme: light !important;
   --meadow: url(data:image/webp;base64,MEADOW);
   --wall:var(--meadow);
   .xp-display[data-xp-wall=meadow] {--wall:var(--meadow)}
   &, .xp-display[data-xp-scheme=blue] {
+    --xp-minimize-icon:var(--xp-min-blue-icon);
   --luna: LUNA;
   --frame:#0455db; --deep:#00379c; --ink:#003c8c; --wash:#d6e6fc; --face:#ece9d8;
   --bar:linear-gradient(#3985ed,#1756c8 12%,#2668e4 23%,#215de0 80%,#1645b6);
@@ -13,12 +14,14 @@
   --caption:white; --shade:1px 1px #123e91;
   }
   &[data-xp-scheme=olive],.xp-display[data-xp-scheme=olive] {
+    --xp-minimize-icon:var(--xp-min-olive-icon);
     --luna:linear-gradient(#eff4d8,#a1ad81 10%,#879369 42%,#a8b78a 87%,#646f4b);
     --bar:linear-gradient(#dde8bd,#929e73 15%,#7c8b5a 88%,#535c3a);
     --frame:#788553; --deep:#4c5933; --ink:#3c4b1b; --wash:#e8edd7; --face:#ecebd9;
     --tray:linear-gradient(#97ad67,#687f36); --shade:1px 1px #435026;
   }
   &[data-xp-scheme=silver],.xp-display[data-xp-scheme=silver] {
+    --xp-minimize-icon:var(--xp-min-silver-icon);
     --luna:linear-gradient(#fff,#c1c2d2 12%,#a9aabd 47%,#d9dbea 90%,#9193a6);
     --bar:linear-gradient(#fff,#b7b9ce 17%,#d2d4e5 80%,#979bb4);
     --frame:#8589a2; --deep:#525875; --ink:#30385b; --wash:#e3e5f1; --face:#e8e8f0;
@@ -83,7 +86,7 @@
   .portal-sidebar-brand::before {background-image:var(--icon-artifacts)}
   :is([data-panel-header],.portal-sidebar-head) button {color:var(--caption) !important; border-radius:3px !important; background:#ffffff14 !important; box-shadow:inset 0 0 0 1px #fffa,inset 2px 2px 4px #fff5 !important; width:23px !important;height:23px !important}
   :is([data-panel-header],.portal-sidebar-head) button:hover {background-color:#ffffff55 !important}
-  [data-slot=pane-tab-close] button {background:var(--xp-close-icon) center/21px no-repeat !important;box-shadow:none !important}
+  [data-slot=pane-tab-close] button {background:var(--xp-close-icon) center/var(--xp-caption-size) no-repeat !important;box-shadow:none !important}
   [data-slot=pane-tab-close] button svg {opacity:0}
   .portal-sidebar,.portal-sidebar-content {background:var(--face) !important; padding:0 !important; gap:0 !important; border-radius:0 !important}
   .portal-sidebar-head {display:flex;align-items:center;justify-content:space-between}
@@ -249,8 +252,6 @@
     button:focus-visible {outline:1px dotted currentColor;outline-offset:-4px}
   }
   .xp-title,.xp-sample-title {background:var(--luna);color:var(--caption);text-shadow:var(--shade);font:bold 15px/32px "Trebuchet MS",var(--font);display:flex;align-items:center;justify-content:space-between;padding:0 5px}
-  .xp-close {background:var(--xp-close-icon) center/contain no-repeat;width:21px;height:21px}
-  .xp-close:hover {filter:brightness(1.16)}
   .xp-panel {position:relative;margin:41px 10px 10px;border:1px solid #919b9c;background:linear-gradient(white,#f6f6f3);padding:16px}
   .xp-tabs {position:absolute;bottom:100%;left:-1px;display:flex;align-items:flex-end}
   .xp-tab {border:1px solid #919b9c;border-radius:4px 4px 0 0;background:linear-gradient(white,#e2e2da);padding:4px 12px}
@@ -269,7 +270,7 @@
   .xp-action:disabled {color:#777 !important;opacity:.65}
   [data-slot=composer-dock]:has(h1)::before {mask:none !important;filter:none !important;opacity:1 !important}
   [data-slot=layout-cover] {background:var(--frame) !important}
-  [data-overlay-surface][data-page-surface=true] > div {background:var(--face)}
+  [data-overlay-surface][data-page-surface=true] > div:not(.xp-window-buttons,[data-slot=overlay-chrome-start],[data-slot=overlay-chrome-end]) {background:var(--face)}
   .portal-agent-outline {display:none}
   .portal-agent-chat {gap:6px !important}
   [data-slot=agent-heading]::before,[data-slot=agent-heading]::after {display:none !important}
@@ -320,5 +321,25 @@
   .xp-days [aria-current=date] {background:#316ac5;color:white;font-weight:bold}
   .xp-time:hover {filter:brightness(1.1)}
   /*pages*/
+
+  /* Window controls sit directly on the title gradient, including the gap
+     between native buttons and controls added by the theme. */
+  :is(.xp-window-buttons,[data-slot=overlay-chrome-start],[data-slot=overlay-chrome-end]) {
+    background:transparent !important;box-shadow:none !important;
+  }
+  :is(.xp-close,.xp-minimize,[data-slot=overlay-chrome-end] button,
+      [data-slot=dialog-close-button],.agent-sheet-close,.discovery-tray-header button,.routines-sheet .sheet-close-button) {
+    width:var(--xp-caption-size) !important;height:var(--xp-caption-size) !important;
+    min-width:0 !important;min-height:0 !important;flex:none !important;
+    border:0 !important;padding:0 !important;margin:0 !important;border-radius:4px !important;
+    background:var(--xp-close-icon) center/contain no-repeat !important;
+    box-shadow:0 1px 2px #00194566 !important;
+    -webkit-app-region:no-drag;
+    &.xp-minimize {background-image:var(--xp-minimize-icon) !important}
+    & > svg {display:none}
+    &:hover {filter:brightness(1.14) saturate(1.14)}
+    &:active {filter:brightness(.84);box-shadow:inset 0 1px 2px #0004 !important}
+    &:focus-visible {outline:1px dotted white !important;outline-offset:1px}
+  }
 }
 @keyframes xp-run {to {background-position:16px 0,0 0}}
