@@ -1,0 +1,1 @@
+{"name":"hermes-xp","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node tests/ui.mjs"},"devDependencies":{"playwright":"1.61.1","xp.css":"0.2.6"}}
