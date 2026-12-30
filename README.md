@@ -2,7 +2,7 @@
 
 A Luna desktop for Hermes Agent. Pick an agent in the Explorer tree, start a conversation from the Messenger window, or click the taskbar button to clear the desktop and bring it all back.
 
-![Hermes XP with Start open](media/xp-start.png)
+![Messenger and a populated chat tree with sample conversations](media/xp-chats.png)
 
 ## Install
 
@@ -19,6 +19,10 @@ Alternatively, unzip the release and put the enclosed **hermes-xp** folder in yo
 Run **Reload desktop plugins** in the command palette. Choose **Settings → Appearance → Hermes XP**. Both Light and Dark use the light XP palette. For the original look choose Luna Blue in Start.
 
 ## Explore
+
+![Hermes XP with Start open](media/xp-start.png)
+
+- A blue speech bubble marks each conversation. Dotted guides connect the chats to their agent.
 
 - **Start** opens your Hermes shortcuts. Use the arrow keys to move and Escape to dismiss.
 - **Hermes Agent** on the taskbar hides or restores the workspace. Your tabs and drafts stay in Hermes.

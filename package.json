@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/ui.mjs && node tests/pages.mjs && node tests/extra.mjs"
+    "test": "node tests/ui.mjs && node tests/pages.mjs && node tests/extra.mjs && node tests/alignment.mjs"
   },
   "devDependencies": {
     "playwright": "1.61.1",

@@ -10,6 +10,7 @@ const folder='<path fill="url(#gold)" stroke="#ae7019" d="M3 11L18 7L23 11L39 8V
 const monitor='<path fill="url(#pearl)" stroke="#4e5d76" d="M4 6L34 2L44 7V33L32 37L42 41L21 46L6 41L15 36L4 34Z"/><path fill="url(#blue)" stroke="#163865" stroke-width="2" d="M8 10L32 7V30L8 31Z"/><path fill="#82ce33" d="M9 27Q20 20 31 25V29L9 30Z"/><path stroke="#606d8a" d="M36 8V33M39 12L43 11M39 15L43 14M39 18L43 17"/>'
 const globe='<circle cx="23" cy="24" r="20" fill="url(#blue)" stroke="#0a3585"/><path fill="url(#green)" stroke="#357b41" d="M6 15L15 8L24 6L21 13L15 14L17 18L11 22L15 26L22 26L26 31L17 41L15 32L8 25ZM30 8L39 14L42 24L36 31L32 20L26 18Z"/>'
 const icons={
+ message:'<defs><linearGradient id="bubble" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#e7faff"/><stop offset="1" stop-color="#69baff"/></linearGradient></defs><path d="M5 8Q5 4 11 4H37Q44 4 44 11V29Q44 35 37 35H23L10 44L12 35Q4 35 4 28Z" fill="url(#bubble)" stroke="#174989" stroke-width="3.1" stroke-linejoin="round"/><path stroke="#1860ab" stroke-linecap="round" stroke-width="3.6" d="M13 15H35M13 23H28"/>',
  chat:'<g transform="translate(17 -1) scale(.93)">'+buddy('blue')+'</g><g transform="translate(0 6) scale(.92)">'+buddy('green')+'</g>',
  profiles:'<g transform="translate(5 0) scale(1.04)">'+buddy('gold')+'</g>',
  capabilities:globe+'<g transform="translate(21 21) scale(.57)">'+monitor+'</g>',
