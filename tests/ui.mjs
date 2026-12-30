@@ -7,6 +7,16 @@ const start=page.locator('.xp-start')
 const menu=page.locator('.xp-menu')
 const dialog=page.locator('.xp-display')
 const task=page.locator('.xp-task')
+async function checkSendArrow() {
+  const offset=await page.locator('.portal-composer-send:visible').first().evaluate(button=>{
+    const box=button.getBoundingClientRect()
+    // Measure the painted paths as a group, including whitespace inside the SVG.
+    const paths=[...button.querySelectorAll('svg path')].map(p=>p.getBoundingClientRect())
+    const middle=(a,b)=>(Math.min(...paths.map(p=>p[a]))+Math.max(...paths.map(p=>p[b])))/2
+    return [middle('left','right')-box.x-box.width/2,middle('top','bottom')-box.y-box.height/2]
+  })
+  assert.ok(offset.every(v=>Math.abs(v)<=.5),'Send arrow offset in px: '+offset)
+}
 async function capture(name) {
   await page.waitForTimeout(400)
   if (process.env.SHOTS) await page.screenshot({path:path.join(process.env.SHOTS,name+'.png')})
@@ -69,11 +79,17 @@ try {
   await page.locator('[data-slot=composer-rich-input]').first().click()
   await page.keyboard.type('Hello, Hermes!')
   await capture('xp-typed')
-  for(const [width,height] of [[980,640],[760,540],[1440,920]]) {
+  await checkSendArrow()
+  for(const [width,height] of [[1280,720],[980,640],[760,540],[920,500],[1440,920]]) {
     await page.setViewportSize({width,height})
     await capture('xp-'+width)
+    await checkSendArrow()
     const field=await page.locator('[data-slot=composer-rich-input]').first().boundingBox()
     assert.ok(field && field.width>40 && field.x+field.width<=width && field.y>=0 && field.y+field.height<=height-35)
+    const dock=await page.locator('[data-slot=composer-dock]:has(h1)').first().boundingBox()
+    const pane=await page.locator('[data-chat-surface]').first().boundingBox()
+    assert.ok(Math.abs(dock.x+dock.width/2-pane.x-pane.width/2)<1,'Welcome window horizontal center')
+    assert.ok(dock.y>pane.y && dock.y+dock.height<=pane.y+pane.height-24,'Welcome window overlaps the status strip')
   }
   await page.evaluate(()=>delete document.documentElement.dataset.hermesTheme)
   await start.waitFor({state:'detached'})

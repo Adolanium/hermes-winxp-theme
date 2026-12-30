@@ -41,6 +41,18 @@ async function shot(name){
  await page.waitForTimeout(400)
  assert.equal(await page.getByText('Something broke in the interface').count(),0,name)
  await checkSegments(name)
+ const offsets=await page.locator('.agent-sheet-close:visible,.discovery-tray-header button:visible').evaluateAll(buttons=>{
+   const mid=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2}
+   return buttons.map(b=>mid(b)-mid(b.closest('.agent-sheet-toprow,.discovery-tray-header')))
+ })
+ assert.ok(offsets.every(dy=>Math.abs(dy)<=.5),name+' caption button offset: '+offsets)
+ const tabs=await page.locator('.portal-page-tabs-list [role=tab]:visible').evaluateAll(buttons=>buttons.map(button=>{
+   const label=button.querySelector('.portal-page-tab-label')
+   const count=button.querySelector('.portal-page-tab-count')
+   const mid=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2}
+   return [label.textContent,count?.offsetWidth?mid(count)-mid(label):0]
+ }))
+ for(const [label,dy] of tabs)assert.ok(Math.abs(dy)<=.5,name+' tab count offset for '+label+': '+dy)
  const fields=await page.locator(':is(.conn-search,[data-slot=search-field],[data-slot=command-input-wrapper]):visible input:visible').evaluateAll(inputs=>inputs.map(input=>{
    const box=input.parentElement, icon=box.querySelector('svg')
    const bounds=el=>el.getBoundingClientRect()
@@ -112,6 +124,13 @@ try {
       console.log('Opening',label)
       await links.getByText(label,{exact:true}).first().click()
       await shot('agent-'+j)
+      if(label==='Conversation style') {
+        await page.setViewportSize({width:1280,height:720})
+        await shot('agent-style-720')
+        const sheet=page.locator('.agent-sheet-body:visible')
+        assert.ok(await sheet.evaluate(el=>el.scrollHeight<=el.clientHeight),'More settings should fit at 720p')
+        await page.setViewportSize({width:1320,height:880})
+      }
       if(await page.locator('[role=dialog]:visible').count()) await page.keyboard.press('Escape')
       if(!await links.count()){
         const parent=page.locator('.portal-page-breadcrumb-link').filter({hasText:'Hermes'}).last()

@@ -259,6 +259,12 @@ const customCSS = `:root[data-shell=portal][data-hermes-theme=hermes-xp] {
     .portal-nav-row-label {display:none}
     [data-slot=layout-cover] {margin:5px 4px 38px 0 !important}
   }
+  /* Keep the welcome window clear of the status strip on short displays. */
+  @media(min-height:400px) and (max-height:660px) {
+    [data-chat-landing=true] [data-slot=composer-dock]:has(h1) {
+      top:calc(50% - 15px) !important;bottom:auto !important;translate:-50% -50% !important;
+    }
+  }
   @media(max-width:680px) {.xp-task {width:40px} .xp-bar .xp-start {font-size:17px;padding:0 9px}}
   @media(prefers-reduced-motion:reduce) {[role=progressbar],[data-slot=aui_thinking-snippet]::before {animation:none}}
   [data-chat-landing=true] [data-slot=aui_sticky-prompt-edge] {opacity:0}
@@ -333,6 +339,7 @@ const customCSS = `:root[data-shell=portal][data-hermes-theme=hermes-xp] {
   [data-slot=composer-surface] > .pointer-events-none.absolute.inset-0 {background:white !important}
   [data-slot=composer-rich-input] {color:#111 !important}
   [data-slot=composer-surface] .portal-composer-send {
+    display:inline-flex;align-items:center;justify-content:center;padding:0 !important;
     color:#172f55 !important;background:linear-gradient(white,#ecebe5 86%,#d8d0c4) !important;
     border:1px solid #003c74 !important;border-radius:3px !important;box-shadow:inset 0 0 0 2px #b3cdef !important;
   }
@@ -400,6 +407,9 @@ const customCSS = `:root[data-shell=portal][data-hermes-theme=hermes-xp] {
     .portal-page-sticky-bar,.portal-page-sticky-row {background:var(--face) !important;box-shadow:none !important}
     .portal-page-tabs-list {gap:1px !important;align-items:flex-end;height:100%;border-bottom:1px solid #919b9c}
     .portal-page-tabs-indicator {display:none}
+    .portal-page-tab-content {align-items:center}
+    .portal-page-tab-count {font:inherit;letter-spacing:inherit}
+    .portal-page-tab-count [data-slot=count-skeleton] {display:block;translate:none}
     .portal-page-tabs-list > [role=tab] {
       font:13px/18px var(--font); color:#121212 !important; letter-spacing:normal;
       padding:4px 11px !important;height:29px !important;border:1px solid #919b9c !important;
@@ -587,8 +597,9 @@ const customCSS = `:root[data-shell=portal][data-hermes-theme=hermes-xp] {
     .agent-overview-section {gap:0 !important;border:1px solid #a5b5cb;border-radius:4px 4px 0 0;background:white;overflow:hidden}
     .agent-overview-section .portal-section-head {padding:5px 10px;background:linear-gradient(90deg,var(--wash),white);border-bottom:1px solid #becadd}
     .agent-overview-section .portal-section-head h2 {font:bold 14px/19px var(--font);color:var(--ink)}
-    .agent-overview-section .agent-overview-card {margin:0 !important;padding:0 10px !important;width:100% !important;border:none !important}
-    .agent-overview-row {min-height:34px !important;padding-block:7px !important;gap:8px !important}
+    .agent-overview-section .agent-overview-card {margin:0 !important;padding:0 !important;width:100% !important;border:none !important}
+    .agent-overview-row {min-height:34px !important;padding:7px 10px !important;gap:8px !important}
+    .agent-overview-row.portal-row-bleed-hover::before {inset:0 !important}
     .agent-overview-row:hover {background:var(--wash) !important}
     .agent-overview-row-title {font:13px/18px var(--font) !important}
     .agent-overview-row-description,.agent-overview-row-value {font:12px/16px var(--font) !important;color:#414c60}
@@ -605,13 +616,12 @@ const customCSS = `:root[data-shell=portal][data-hermes-theme=hermes-xp] {
     [data-slot=dialog-footer] {background:var(--face) !important;padding:8px 0 0 !important;box-shadow:none !important}
     [data-slot=dialog-footer] button {min-width:78px;min-height:25px;height:26px !important}
   }
-  :is([data-slot=dialog-close-button],.agent-sheet-close,.discovery-tray-header button) {
-    top:5px !important;right:5px !important;
-  }
+  [data-slot=dialog-close-button] {top:5px !important;right:5px !important}
+  .agent-sheet-close,.discovery-tray-header button {align-self:center}
   [role=dialog]:has(.agent-sheet-header) {
     .agent-sheet-toprow {background:var(--luna);height:32px;padding:0 6px}
     .agent-sheet-toprow::before {content:"Agent Properties";margin-right:auto;color:var(--caption);text-shadow:var(--shade);font:bold 15px/32px "Trebuchet MS",var(--font)}
-    .agent-sheet-header {padding:12px 16px}
+    .agent-sheet-header {padding:12px 16px;margin-bottom:0}
     .agent-sheet-title {font:bold 21px/26px "Trebuchet MS",var(--font);color:var(--ink);letter-spacing:normal}
     .agent-sheet-description {font:13px/18px var(--font)}
     .agent-sheet-body {padding:0 16px 16px;gap:10px}
