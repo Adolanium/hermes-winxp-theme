@@ -147,12 +147,19 @@
       & > * {display:none !important}
       &[aria-checked=true]::after {content:"";display:block;width:12px;height:12px;background:XPICON(checkmark) center/contain no-repeat}
     }
-    [data-slot=search-field],textarea,input:is([type=text],[type=password],[type=number],[type=url],[type=search]),[data-slot=input],[data-slot=select-trigger],[role=combobox] {
+    [data-slot=search-field],.conn-search,textarea,input:is([type=text],[type=password],[type=number],[type=url],[type=search]),[data-slot=input],[data-slot=select-trigger],[role=combobox] {
       font:13px/18px var(--font);border:1px solid #7f9db9 !important;border-radius:0 !important;
       color:#111 !important;background:white !important;box-shadow:inset 1px 1px #d8dee6 !important;
       &:focus-within {border-color:#2459af !important}
     }
-    [data-slot=search-field] input {border:none !important;box-shadow:none !important;background:none !important}
+    /* The frame belongs to the whole search box, including its icon and shortcut. */
+    :is([data-slot=search-field],.conn-search,[data-slot=command-input-wrapper]) {
+      padding-inline:12px !important;gap:8px !important;align-items:center;
+      & input {
+        min-width:0;padding-inline:0 !important;border:0 !important;box-shadow:none !important;
+        background:transparent !important;font:13px/18px var(--font);
+      }
+    }
     [data-slot=button]:not(.portal-chrome-button),.xp-action {
       border-radius:3px !important;border:1px solid #003c74 !important;
       background:linear-gradient(#fff,#ecebe5 86%,#d8d0c4) !important;color:#101010 !important;

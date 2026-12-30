@@ -5,11 +5,32 @@ import { browser, page, settings, apply } from './renderer.mjs'
 const home=page.locator('[data-slot=settings-home]')
 const rows=home.locator('button.settings-home-row')
 const errors=[]
+const searches=new Set()
 page.on('pageerror',error=>errors.push(error.message))
 async function shot(name){
  await page.mouse.move(1,1)
  await page.waitForTimeout(400)
  assert.equal(await page.getByText('Something broke in the interface').count(),0,name)
+ const fields=await page.locator(':is(.conn-search,[data-slot=search-field],[data-slot=command-input-wrapper]):visible input:visible').evaluateAll(inputs=>inputs.map(input=>{
+   const box=input.parentElement, icon=box.querySelector('svg')
+   const bounds=el=>el.getBoundingClientRect()
+   const style=getComputedStyle(input), frame=getComputedStyle(box)
+   return {
+     label:input.placeholder,kind:box.dataset.slot||box.className,
+     border:style.borderWidth,shadow:style.boxShadow,padding:parseFloat(frame.paddingInlineStart),
+     leading:bounds(input).left-bounds(box).left,
+     gap:icon?bounds(input).left-bounds(icon).right:null,
+     trailing:bounds(box).right-bounds(input).right
+   }
+ }))
+ for(const f of fields){
+   searches.add(f.kind)
+   const label=name+' '+JSON.stringify(f)
+   assert.equal(f.border,'0px',label)
+   assert.equal(f.shadow,'none',label)
+   assert.ok(f.padding>=8 && f.leading>=8 && f.trailing>=8,label)
+   if(f.gap!==null)assert.ok(f.gap>=6,label)
+ }
  if(process.env.SHOTS) await page.screenshot({path:path.join(process.env.SHOTS,name+'.png')})
  console.log('Checked',name)
 }
@@ -96,6 +117,7 @@ try {
    }
  }
  await home.waitFor()
+ for(const kind of ['conn-search','search-field','command-input-wrapper'])assert.ok(searches.has(kind),kind)
  await apply(true)
  await shot('dark-settings')
  await page.locator('.xp-window-buttons .xp-close').click()
