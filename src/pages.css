@@ -1,0 +1,303 @@
+  /* Common shell for floating native overlays and docked workspace pages. */
+  [data-xp-caption] {
+    --portal-radius-tile:3px; --portal-radius-settings-card:3px;
+    --portal-type-ui-size:13px; --portal-font-signal:var(--font);
+    --portal-text-secondary:#3d4859; --portal-surface-row-hover:var(--wash);
+    --portal-tab-ink:#111; --portal-tab-ink-active:#111;
+    background:var(--face) !important; color:#111; font:13px/1.4 var(--font);
+    &::before {
+      content:attr(data-xp-caption) !important; position:absolute;inset:0 0 auto;
+      background:var(--applet) 7px center/22px 22px no-repeat,var(--luna) !important;
+      padding:0 90px 0 35px !important;color:var(--caption);text-shadow:var(--shade);
+      font:bold 15px/34px "Trebuchet MS",var(--font);white-space:nowrap;overflow:hidden;
+      text-overflow:ellipsis;z-index:5;pointer-events:none;
+    }
+    &[data-slot=workspace-page-layer] {padding-top:34px}
+    & > div:first-child,[data-slot=page-scroll],.routines-page,.agent-management {background:var(--face) !important}
+    [data-slot=overlay-chrome-start] {inset:5px auto auto 8px !important;z-index:7}
+    &:has([data-slot=overlay-back])::before {padding-left:41px !important;background:var(--luna) !important}
+    [data-slot=overlay-back] {width:24px !important;height:24px !important; background:var(--icon-back) center/contain no-repeat !important;border:0 !important;box-shadow:none !important}
+    [data-slot=overlay-back] svg,[data-slot=overlay-chrome-end] button svg {display:none}
+    [data-slot=overlay-chrome-end] {padding:0 !important;inset:6px 6px auto auto !important;z-index:7}
+    [data-slot=overlay-chrome-end] button {width:21px !important;height:21px !important;min-height:0 !important;padding:0 !important;background:var(--xp-close-icon) center/contain no-repeat !important;border:none !important;box-shadow:none !important}
+    .xp-window-buttons {position:absolute;right:6px;top:6px;z-index:6;display:flex;gap:3px;-webkit-app-region:no-drag}
+    &:has([data-slot=overlay-chrome-end] button) .xp-window-buttons {right:30px}
+    .xp-minimize {width:21px;height:21px;background:XPICON(minimize) center/contain no-repeat}
+    .xp-window-buttons button:hover,[data-slot=overlay-chrome-end] button:hover {filter:brightness(1.18)}
+    .portal-page-header-title h1 {font:bold 23px/30px "Trebuchet MS",var(--font) !important}
+    .portal-page-header-description,[data-slot=page-description] {font:13px/18px var(--font) !important;color:#314260 !important;letter-spacing:normal}
+    .portal-page-breadcrumb {font:12px/18px var(--font);padding:2px 6px;background:white;border:1px solid #7f9db9;color:#111}
+    .portal-page-breadcrumb-link {color:var(--ink);text-decoration:underline}
+    .portal-page-sticky-bar,.portal-page-sticky-row {background:var(--face) !important;box-shadow:none !important}
+    .portal-page-tabs-list {gap:1px !important;align-items:flex-end;height:100%;border-bottom:1px solid #919b9c}
+    .portal-page-tabs-indicator {display:none}
+    .portal-page-tabs-list > [role=tab],[data-slot=segmented-control] button {
+      font:13px/18px var(--font); color:#121212 !important; letter-spacing:normal;
+      padding:4px 11px !important;height:29px !important;border:1px solid #919b9c !important;
+      background:linear-gradient(white,#e2e2da) !important;border-radius:4px 4px 0 0 !important;
+      &:is([aria-selected=true],[aria-pressed=true]) {border-top:3px solid #f7b53e !important;background:white !important;border-bottom-color:white !important;height:32px !important}
+      &:hover {border-top-color:#ed9d00 !important}
+    }
+    [data-slot=segmented-control] {background:none !important;box-shadow:none !important;align-items:end;gap:1px;padding:0}
+    [data-slot=empty-state],.library-card,.library-table-card,.agent-directory-card,.agent-overview-card,
+    .routines-surface-card,.routines-runs-table-card,[data-catalog-card]:not([data-catalog-editorial-art]) {
+      background-color:white !important;border-radius:2px !important;border:1px solid #9daac1 !important;box-shadow:none !important;
+    }
+    [data-slot=empty-state-title],.library-card-name,.agent-directory-card-name,.catalog-section-heading h2,.routines-row-title {
+      font:bold 14px/19px var(--font);color:var(--ink);letter-spacing:normal
+    }
+    .library-card:hover,.agent-directory-card:hover,[data-catalog-card]:not([data-catalog-editorial-art]):hover {background-color:var(--wash) !important}
+    [data-slot=page-sticky-row-tab-trailing] button {background:linear-gradient(white,#e2e2da);border:1px solid #aca899;border-radius:3px}
+  }
+
+  /* Control Panel. The task pane never covers the native scroll area. */
+  [data-slot=overlay-main]:has([data-slot=settings-content]) {
+    --tasks:212px;position:relative;max-width:none !important;width:100% !important;
+    padding:34px 0 0 var(--tasks) !important;gap:0 !important;
+    .portal-page-header {padding:10px 20px !important;margin:0 !important;width:100% !important;max-width:none !important;border-bottom:1px solid #aca899; background:var(--face)}
+    .portal-page-header-block {max-width:none !important;width:100% !important;padding:0 !important;gap:5px !important}
+    .portal-page-header-title {align-items:center;row-gap:3px !important}
+    .portal-page-header-description {margin:0 !important}
+    .portal-page-header-title h1 {display:flex;align-items:center;gap:8px}
+    .portal-page-header-title h1::before {content:"";width:32px;height:32px;background:var(--applet) center/contain no-repeat}
+    .settings-home-search {font:13px var(--font) !important;height:27px;border:1px solid #7f9db9;background:white;color:#25384d;border-radius:0}
+    [data-slot=settings-content] {margin:0 !important;min-height:0}
+    [data-slot=settings-content] > div {padding:16px 26px 36px !important;max-width:none !important;width:100% !important;scroll-padding-top:60px}
+    [data-slot=settings-content] > div > * {width:100% !important;max-width:840px !important;margin-inline:auto !important}
+    [data-slot=settings-content]:has(.settings-home) {background:white !important}
+    [data-slot=settings-content] > div > .settings-home {max-width:none !important}
+  }
+  .xp-explorer {
+    position:absolute;inset:34px auto 0 0;width:var(--tasks) !important;max-width:var(--tasks) !important;min-width:0 !important;padding:14px 11px !important;overflow:auto;
+    background:linear-gradient(165deg,color-mix(in srgb,var(--frame) 48%,white),var(--deep));
+    font:13px/18px var(--font); color:var(--ink);text-align:left;
+  }
+  .xp-group {margin:0 0 14px;background:var(--wash);border:1px solid white;border-radius:5px 5px 0 0;overflow:hidden;padding-bottom:6px}
+  .xp-group-title {font:bold 13px/26px var(--font);color:var(--ink);padding:0 10px;background:linear-gradient(90deg,white,var(--wash));margin:0 0 5px}
+  .xp-group:first-child .xp-group-title {color:white;background:linear-gradient(95deg,var(--deep),var(--frame))}
+  .xp-shortcut,.xp-jump {display:flex;align-items:center;gap:6px;width:100%;text-align:left;font:inherit;color:var(--ink);padding:4px 8px;line-height:17px}
+  .xp-shortcut::before {content:"";flex:none;width:20px;height:20px;background:var(--icon) center/contain no-repeat}
+  .xp-jump::before {content:"";border:4px solid transparent;border-left-color:var(--ink)}
+  .xp-shortcut:hover,.xp-jump:hover {text-decoration:underline;cursor:pointer}
+  .xp-details {margin:7px 10px;color:#1c273c;line-height:18px}
+  .settings-home {
+    display:grid !important;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:10px 5px !important;
+    align-content:start; padding:0 !important;
+    .settings-home-banner {grid-column:1/-1;margin:0 0 8px !important;padding:9px 12px !important;gap:10px;flex-wrap:wrap;border:1px solid #aa9864 !important}
+    .settings-home-banner-copy {flex:1 1 300px}
+    .settings-home-banner-title {font:bold 13px var(--font)}
+    .settings-home-banner-body {font:12px/16px var(--font)}
+    .settings-home-row {display:flex !important;gap:6px !important;margin:0 !important; padding:8px 3px !important; color:#111 !important;
+      border:1px solid transparent !important; box-shadow:none !important; border-radius:0 !important; align-items:center;min-width:0}
+    .settings-home-row::before {content:"";flex:none;display:block;position:static !important;background:var(--applet) center/contain no-repeat !important;width:48px;height:48px;opacity:1 !important;filter:drop-shadow(1px 2px 1px #0c22373d)}
+    .settings-home-row > svg,.settings-home-row::after {display:none}
+    .settings-home-row:is(:hover,:focus-visible) {background:var(--wash) !important;border-color:#7b9ac8 !important}
+    .global-settings-link-row-title {font:13px/17px var(--font) !important;white-space:normal !important;color:#101010}
+    .global-settings-link-row-text {min-width:0;overflow:visible}
+    &:not([data-xp-categories]) {
+      .global-settings-section,.global-settings-card {display:contents !important}
+      .global-settings-section-head,.global-settings-link-row-description {display:none !important}
+      .settings-home-row {flex-direction:column;justify-content:flex-start;text-align:center;min-height:105px;width:100% !important}
+      .global-settings-link-row-text {text-align:center;align-items:center}
+    }
+    &[data-xp-categories] {
+      grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px !important;
+      .global-settings-section {gap:5px !important}
+      .global-settings-section-head {padding:5px 8px;background:linear-gradient(90deg,var(--wash),white);border-bottom:1px solid #99b3d2}
+      .global-settings-card {border:none !important;margin:0 !important;padding:0 !important}
+      .settings-home-row {width:100% !important;text-align:left}
+      .settings-home-row::before {width:36px;height:36px}
+      .global-settings-link-row-title {color:var(--ink);font-weight:bold !important}
+      .global-settings-link-row-description {font:12px/16px var(--font)}
+    }
+  }
+  @media(max-width:1000px) {
+    [data-slot=overlay-main]:has([data-slot=settings-content]) {--tasks:0px}
+    .xp-explorer {display:none}
+  }
+
+  /* Property sheets, group boxes, buttons and form controls. */
+  [data-slot=settings-content]:not(:has(.settings-home)) {
+    background:var(--face) !important;
+    [data-slot=page-description] {margin-bottom:12px !important}
+    .global-settings-overview,[data-slot=appearance-overview] {gap:17px !important}
+    [data-slot=settings-page-search] {padding-bottom:8px !important;background:var(--face) !important}
+    .global-settings-section,section:has(> .global-settings-section-head) {
+      border:1px solid #aaa999;background:var(--face);padding:10px 12px 7px;gap:5px !important;
+      box-shadow:inset 1px 1px white,1px 1px white;border-radius:3px;margin-top:9px;
+    }
+    .global-settings-section-head {margin-top:-20px;align-items:start;gap:4px;flex-wrap:wrap}
+    .global-settings-section-head h3 {background:var(--face);padding:0 5px;margin-left:-5px;font:13px/18px var(--font) !important;color:var(--ink);scroll-margin-top:65px}
+    .portal-section-meta {background:var(--face);padding:0 4px;color:#49505a;font:12px/17px var(--font)}
+    .global-settings-card {background:transparent !important;padding:2px 0 !important;margin:0 !important;border:none !important;box-shadow:none !important;width:100% !important}
+    [data-slot=settings-row] {border:none !important;box-shadow:none !important;background:none !important}
+    [data-slot=settings-row] > div {padding-block:7px !important;min-height:0 !important;border:none !important}
+    [data-slot=settings-row] > div > div:first-child {font:13px/18px var(--font);color:#111}
+    [data-slot=settings-row] > div > div:first-child > div:first-child {font:bold 13px/18px var(--font)}
+    [data-slot=settings-row] > div > div:first-child > div:nth-child(2) {font:12px/17px var(--font);color:#46494f}
+    [data-slot=settings-row] fieldset label > span {border-radius:2px !important}
+    [data-slot=settings-row] fieldset label:has(input:checked) {color:var(--ink)}
+  }
+  :is([data-xp-caption],[role=dialog],[role=alertdialog],[role=menu],[data-slot=popover-content]) {
+    [role=switch],[data-slot=checkbox] {
+      appearance:none;display:inline-grid !important;place-content:center;min-width:15px !important;width:15px !important;
+      height:15px !important;min-height:15px !important;padding:0 !important;
+      border:1px solid #1c5180 !important;border-radius:0 !important;
+      box-shadow:inset 1px 1px #d3dbe2 !important;background:linear-gradient(135deg,#dce0e4,white 62%) !important;
+      &:enabled:hover {box-shadow:inset 0 0 0 2px #ffcb61 !important}
+      &:disabled {opacity:.55}
+      &:focus-visible {outline:1px dotted #222;outline-offset:3px}
+      & > * {display:none !important}
+      &[aria-checked=true]::after {content:"";display:block;width:12px;height:12px;background:XPICON(checkmark) center/contain no-repeat}
+    }
+    [data-slot=search-field],textarea,input:is([type=text],[type=password],[type=number],[type=url],[type=search]),[data-slot=input],[data-slot=select-trigger],[role=combobox] {
+      font:13px/18px var(--font);border:1px solid #7f9db9 !important;border-radius:0 !important;
+      color:#111 !important;background:white !important;box-shadow:inset 1px 1px #d8dee6 !important;
+      &:focus-within {border-color:#2459af !important}
+    }
+    [data-slot=search-field] input {border:none !important;box-shadow:none !important;background:none !important}
+    [data-slot=button]:not(.portal-chrome-button),.xp-action {
+      border-radius:3px !important;border:1px solid #003c74 !important;
+      background:linear-gradient(#fff,#ecebe5 86%,#d8d0c4) !important;color:#101010 !important;
+      font:13px/17px var(--font) !important;min-height:25px; height:auto; padding:4px 11px;
+      &:enabled:hover {box-shadow:inset 0 0 0 2px #fbc761 !important}
+      &:active {background:linear-gradient(#cfcac1,#f2f2ef) !important}
+      &:focus-visible {outline:1px dotted #111;outline-offset:-4px}
+      &[data-variant=destructive] {color:#a21515 !important}
+    }
+    kbd {border:1px solid #999787;border-radius:3px;background:#fcfcf9;color:#202020;font:12px var(--font);box-shadow:0 1px #878679}
+    [data-slot=badge] {border-radius:2px !important}
+  }
+  [role=dialog]:not(.xp-display):not([data-page-surface]),[role=alertdialog] {
+    background:var(--face) !important;color:#111 !important; border:3px solid var(--frame) !important;
+    border-radius:7px 7px 0 0 !important;box-shadow:3px 7px 14px #00143855 !important;
+    [data-slot=dialog-title], [data-slot=alert-dialog-title] {font:bold 16px/23px "Trebuchet MS",var(--font);color:var(--ink)}
+  }
+  [data-slot=command],[data-slot=popover-content],[data-slot=dropdown-menu-content],[data-slot=select-content] {
+    font:13px/18px var(--font);border:1px solid #7f9db9 !important;background:white !important;color:#101010 !important;border-radius:0 !important;box-shadow:2px 3px 5px #0003 !important;
+  }
+  [data-slot=command-item],[role=option],[role=menuitem] {
+    font:13px/18px var(--font);border-radius:0 !important;
+    &:is([data-selected=true],[data-highlighted]) {background:#316ac5 !important;color:white !important}
+  }
+
+  /* Per-agent pages use the same property groups and a two-column directory. */
+  [data-xp-caption] {
+    .portal-page-hero,.portal-page-hero-scrim {display:none !important}
+    [data-glass-raised] {background:var(--face) !important;box-shadow:none !important;border-radius:0 !important}
+    .agent-page-scroll {padding-top:44px !important}
+    .agent-overview-stack {display:grid !important;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:20px !important;align-items:start}
+    .agent-overview-section {gap:0 !important;border:1px solid #a5b5cb;border-radius:4px 4px 0 0;background:white;overflow:hidden}
+    .agent-overview-section .portal-section-head {padding:5px 10px;background:linear-gradient(90deg,var(--wash),white);border-bottom:1px solid #becadd}
+    .agent-overview-section .portal-section-head h2 {font:bold 14px/19px var(--font);color:var(--ink)}
+    .agent-overview-section .agent-overview-card {margin:0 !important;padding:0 10px !important;width:100% !important;border:none !important}
+    .agent-overview-row {min-height:34px !important;padding-block:7px !important;gap:8px !important}
+    .agent-overview-row:hover {background:var(--wash) !important}
+    .agent-overview-row-title {font:13px/18px var(--font) !important}
+    .agent-overview-row-description,.agent-overview-row-value {font:12px/16px var(--font) !important;color:#414c60}
+    .agent-open-chat,.portal-page-header-actions > button:not(.settings-home-search) {background:linear-gradient(white,#ecebe5 86%,#d8d0c4) !important;color:#111 !important;border:1px solid #003c74 !important;border-radius:3px !important;font:13px var(--font)}
+    .agent-open-chat:hover {box-shadow:inset 0 0 0 2px #fbc761}
+    .agent-management-editor,.agent-settings-editor {background:var(--face);color:#111}
+    .agent-management .global-settings-card {border-radius:2px !important}
+  }
+  [data-slot=dialog-content]:has([data-slot=dialog-title]) {
+    [data-dialog-body] {--dialog-body-padding:16px;padding:16px !important;background:var(--face)}
+    [data-slot=dialog-header] {gap:10px}
+    [data-slot=dialog-title] {margin:-16px -16px 0 !important;background:var(--luna);padding:0 36px 0 8px;color:var(--caption) !important;text-shadow:var(--shade);font:bold 15px/31px "Trebuchet MS",var(--font) !important;text-align:left}
+    [data-slot=dialog-description] {font:13px/18px var(--font);color:#252a36}
+    [data-slot=dialog-footer] {background:var(--face) !important;padding:8px 0 0 !important;box-shadow:none !important}
+    [data-slot=dialog-footer] button {min-width:78px;min-height:25px;height:26px !important}
+  }
+  :is([data-slot=dialog-close-button],.agent-sheet-close,.discovery-tray-header button) {
+    background:var(--xp-close-icon) center/contain no-repeat !important; height:21px !important;width:21px !important;
+    padding:0 !important;border:0 !important;box-shadow:none !important;top:5px !important;right:5px !important;
+    & > svg {display:none}
+  }
+  [role=dialog]:has(.agent-sheet-header) {
+    .agent-sheet-toprow {background:var(--luna);height:32px;padding:0 6px}
+    .agent-sheet-toprow::before {content:"Agent Properties";margin-right:auto;color:var(--caption);text-shadow:var(--shade);font:bold 15px/32px "Trebuchet MS",var(--font)}
+    .agent-sheet-header {padding:12px 16px}
+    .agent-sheet-title {font:bold 21px/26px "Trebuchet MS",var(--font);color:var(--ink);letter-spacing:normal}
+    .agent-sheet-description {font:13px/18px var(--font)}
+    .agent-sheet-body {padding:0 16px 16px;gap:10px}
+    .agent-sheet-card {background:white !important;border:1px solid #99aabd;border-radius:2px;box-shadow:none !important}
+    .agent-sheet-swatch {border-radius:3px !important}
+    .agent-choice-title {font:bold 13px/17px var(--font)}
+    .agent-choice-description {font:12px/17px var(--font);color:#444}
+  }
+  [data-slot=notification-tray] {
+    padding:0 !important;
+    .discovery-tray-grain,.discovery-tray-wing,.discovery-tray-veil {display:none}
+    .discovery-tray-header {background:var(--luna);height:32px !important;min-height:32px;padding:0 6px !important;color:var(--caption)}
+    .discovery-tray-title {font:bold 15px/30px "Trebuchet MS",var(--font);letter-spacing:normal;color:var(--caption);text-shadow:var(--shade)}
+    .discovery-tray-body {padding:8px}
+    .discovery-tray-card {background:#ffffe1 !important;border:1px solid #aca899;border-radius:2px !important}
+  }
+  [role=dialog]:has([data-slot=command-input])::before {
+    content:"Hermes Agent";display:block;background:var(--luna);color:var(--caption);text-shadow:var(--shade);
+    padding:0 9px;font:bold 15px/29px "Trebuchet MS",var(--font)
+  }
+  [data-slot=command-item][data-selected=true] * {color:white !important}
+  [data-slot=overlay-chrome-end] button {align-self:start}
+
+  [data-overlay-surface][data-xp-caption] {
+    padding:0 !important;
+    [data-glass-raised] {border:0 !important}
+    [data-slot=overlay-chrome-start],[data-slot=overlay-chrome-end] {margin:0 !important;transform:none !important}
+  }
+  [data-slot=sheet-content][role=dialog] {
+    background:var(--face) !important;color:#111 !important;
+    border:3px solid var(--frame) !important;border-radius:7px 7px 0 0 !important;
+    box-shadow:3px 6px 16px #00133566 !important;
+    .agent-sheet-toprow {margin:0 !important;min-height:32px}
+    .agent-choice-option {padding-block:8px;min-height:36px;border-radius:0}
+    .agent-choice-option:hover {background:var(--wash)}
+    .agent-choice-radio {border:1px solid #245790;background:white;box-shadow:inset 1px 1px 3px #8b97a5}
+    .agent-choice-option:has(input:checked) .agent-choice-radio {background:radial-gradient(#50b130 38%,white 44%)}
+    .agent-choice-radio::after {display:none}
+  }
+  [data-slot=select-trigger][role=combobox] {
+    background:XPICON(dropdown) right 2px center/18px 19px no-repeat,white !important;
+    height:26px !important;padding:0 25px 0 6px !important;
+    & > svg {display:none}
+  }
+  input[data-slot=slider][type=range] {
+    appearance:none;height:4px !important;background:#e4e3da !important;box-shadow:inset 1px 1px #858483,1px 1px white;
+    &::-webkit-slider-thumb {appearance:none;border:0 !important;border-radius:0 !important;width:13px;height:23px;background:XPICON(indicator-horizontal) center/contain no-repeat !important}
+  }
+  @media(max-width:1000px) {
+    [data-slot=overlay-main]:has(.settings-home) {
+      .xp-explorer {display:block;position:static;order:-1;max-width:none !important;width:100% !important;padding:0 !important;flex:none;background:var(--wash)}
+      .xp-group:first-child {display:flex;gap:5px;background:none;border:none;padding:0;margin:0}
+      .xp-group:not(:first-child),.xp-group-title {display:none}
+      .xp-shortcut {width:auto;font-size:12px}
+    }
+    .settings-home {grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px !important}
+    .settings-home:not([data-xp-categories]) .settings-home-row {min-height:90px}
+  }
+  @media(max-width:670px) {
+    .settings-home-description,.xp-explorer .xp-shortcut:last-child {display:none}
+    [data-slot=overlay-main]:has([data-slot=settings-content]) [data-slot=settings-content] > div {padding:12px !important}
+    .settings-home-banner-actions {flex-wrap:wrap}
+    .settings-home-search-hint {display:none}
+  }
+  [data-slot=dialog-content]:has([data-slot=dialog-title]) [data-dialog-body] > header:has(> [data-slot=dialog-title]) {
+    padding:0 !important;margin:-16px -16px 0;background:var(--luna);
+    [data-slot=dialog-title] {margin:0 !important;flex:1}
+  }
+  [data-slot=sheet-content].routines-sheet {
+    .routines-sheet-scroll {padding:0 20px 24px !important}
+    .routines-sheet-header {margin:0 -20px 14px;padding:0 !important;background:var(--luna)}
+    [data-slot=sheet-title] {font:bold 15px/32px "Trebuchet MS",var(--font) !important;letter-spacing:normal;color:var(--caption);text-shadow:var(--shade);padding:0 34px 0 9px}
+    .sheet-close-button {position:absolute;inset:5px 6px auto auto !important; height:21px !important;width:21px !important;background:var(--xp-close-icon) center/contain no-repeat !important}
+    .sheet-close-button svg {display:none}
+    .routines-field legend {font:bold 13px var(--font);color:var(--ink)}
+    .routines-tiles > * {border-radius:3px !important;background:white;border:1px solid #7f9db9}
+    .routines-tiles > :is([aria-pressed=true],[aria-checked=true]) {background:var(--wash);border:1px solid var(--frame)}
+    [data-slot=sheet-footer],.routines-sheet-footer {background:var(--face) !important;box-shadow:none !important}
+  }
+  [data-slot=overlay-main]:not(:has([data-slot=settings-content])) {
+    padding-top:46px !important;
+    > [data-slot=empty-state] {margin:14px !important}
+  }
+  [data-slot=sheet-content].agent-sheet {padding:0 !important;gap:0 !important}

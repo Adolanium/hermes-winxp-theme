@@ -189,6 +189,134 @@ function mount(ctx) {
     quick.title = 'Display Properties'
     quick.setAttribute('aria-label',quick.title)
     task.before(quick)
+    // Keep the original settings buttons and their keyboard/route handlers.
+    // Only the Explorer task pane and window buttons belong to this plugin.
+    const applets = new Map([
+      ['Account & Plan','profiles'],['Usage','usage'],['Chats & History','history'],
+      ['Backup & Transfer','backup'],['Models & fallbacks','models'],['Models','models'],
+      ['Providers & Keys','keys'],['Appearance','appearance'],['Notifications','notifications'],
+      ['Keyboard Shortcuts','keyboard'],['Machines','machines'],['System','system'],
+      ['About & Updates','about'],['Documentation','docs'],['Advanced','advanced'],
+      ['Hermes Market','market'],['Agents','profiles'],['Connections','capabilities'],
+      ['Library','artifacts'],['Routines','cron']
+    ])
+    let categories = false
+    try { categories = localStorage.getItem(key+'.view')==='categories' } catch {}
+    const pane = document.createElement('aside')
+    pane.className = 'xp-explorer'
+    pane.setAttribute('aria-label','Control Panel tasks')
+    const controls = document.createElement('div')
+    controls.className = 'xp-window-buttons'
+    const minimize = button(controls,'minimize','',toggle)
+    minimize.title = 'Show desktop'
+    minimize.setAttribute('aria-label',minimize.title)
+    const exit = button(controls,'close','',()=>document.querySelector('.portal-global-nav [data-nav-spot=chat]')?.click())
+    exit.title = 'Back to chats'
+    exit.setAttribute('aria-label',exit.title)
+    function group(label) {
+      const box = make(pane,'section','group')
+      make(box,'h2','group-title',label)
+      return box
+    }
+    let previous, previousItems = [], info
+    function updatePane(main,home,headings) {
+      if (!main) { pane.remove(); previous = undefined; return }
+      if (previous===main && pane.parentNode===main && previousItems.length===headings.length &&
+          headings.every((el,i)=>el===previousItems[i])) return
+      previous = main
+      previousItems = headings
+      pane.replaceChildren()
+      main.append(pane)
+      const tasks = group('Control Panel')
+      if (home) {
+        const view = button(tasks,'shortcut','',()=>{
+          categories = !categories
+          try { localStorage.setItem(key+'.view',categories?'categories':'classic') } catch {}
+          renderView()
+        },'artifacts')
+        function renderView() {
+          home.toggleAttribute('data-xp-categories',categories)
+          view.textContent = categories?'Switch to Classic View':'Switch to Category View'
+        }
+        renderView()
+      } else {
+        button(tasks,'shortcut','All settings',()=>main.closest('[data-overlay-surface]')?.querySelector('[data-slot=overlay-back], .portal-page-breadcrumb-link')?.click(),'back')
+      }
+      button(tasks,'shortcut','Display Properties',properties,'appearance')
+      button(tasks,'shortcut','Back to chats',exit.onclick,'chat')
+      if (home) {
+        const places = group('Other Places')
+        for (const [label,spot] of [['Agents','profiles'],['Connections','capabilities'],['Library','artifacts']]) {
+          const el = document.querySelector('.portal-global-nav [data-nav-spot='+spot+']')
+          if (el) button(places,'shortcut',label,()=>el.click(),spot)
+        }
+        info = make(group('Details'),'p','details','Point to a setting to see what it changes.')
+      } else if (headings.length) {
+        const places = group('On this page')
+        for (const h of headings) {
+          button(places,'jump',h.textContent,()=>{
+            h.scrollIntoView({block:'start'})
+          })
+        }
+      }
+    }
+    function describe(e) {
+      const row = e.target.closest?.('.settings-home-row')
+      if (row && info) {
+        const description = row.querySelector('.global-settings-link-row-description')?.textContent
+        if (description && info.textContent!==description) info.textContent = description
+      }
+    }
+    listen(document,'pointerover',describe)
+    listen(document,'focusin',describe)
+    let currentSurface
+    function clearSurface() {
+      if (!currentSurface) return
+      delete currentSurface.dataset.xpCaption
+      currentSurface.style.removeProperty('--applet')
+    }
+    function decorate() {
+      const overlay = document.querySelector('[data-overlay-surface][data-page-surface=true]')
+      const surface = overlay || document.querySelector('[data-slot=workspace-page-layer]:has(.portal-page-header)')
+      if (currentSurface!==surface) {
+        clearSurface()
+        currentSurface = surface
+      }
+      if (surface) {
+        const title = surface.querySelector('.portal-page-header h1')?.textContent || 'Hermes Agent'
+        const settings = surface.querySelector('[data-slot=overlay-main] [data-slot=settings-content]')
+        surface.dataset.xpCaption = settings ? 'Control Panel' : title
+        surface.style.setProperty('--applet','var(--icon-'+(applets.get(title)||(surface.querySelector('.agent-management')?'profiles':'settings'))+')')
+        if (controls.parentNode!==surface) surface.append(controls)
+        exit.hidden = !!surface.querySelector('[data-slot=overlay-chrome-end] button')
+      } else controls.remove()
+      const main = overlay?.querySelector('[data-slot=overlay-main]:has([data-slot=settings-content])')
+      const home = main?.querySelector('[data-slot=settings-home]')
+      const items = main ? [...main.querySelectorAll(home?'.settings-home-row':'.global-settings-section-head h3')] : []
+      if (home) for (const row of items) {
+        const title = row.querySelector('.global-settings-link-row-title')?.textContent
+        row.style.setProperty('--applet','var(--icon-'+(applets.get(title)||(surface.querySelector('.agent-management')?'profiles':'settings'))+')')
+      }
+      updatePane(main,home,items)
+    }
+    let pending
+    const pages = new MutationObserver(changes=>{
+      if (pending || changes.every(c=>c.target.closest?.('.xp-explorer,.xp-bar,[data-slot=aui_thread-content],[data-slot=composer-rich-input]'))) return
+      pending = requestAnimationFrame(()=>{ pending = 0; decorate() })
+    })
+    pages.observe(document.body,{childList:true,subtree:true})
+    decorate()
+    function removePages() {
+      pages.disconnect()
+      cancelAnimationFrame(pending)
+      pane.remove()
+      controls.remove()
+      for (const el of document.querySelectorAll('[data-xp-caption],.settings-home-row,[data-xp-categories]')) {
+        delete el.dataset.xpCaption
+        delete el.dataset.xpCategories
+        el.style.removeProperty('--applet')
+      }
+    }
     function populate() {
       menu.replaceChildren()
       make(menu,'div','user','Hermes Agent')
@@ -248,6 +376,7 @@ function mount(ctx) {
       }
     },true)
     return ()=>{
+      removePages()
       events.abort()
       clearInterval(timer)
       calendar.remove()

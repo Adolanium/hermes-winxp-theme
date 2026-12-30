@@ -20,6 +20,25 @@ const icons={
  search:'<path stroke="#1d3776" stroke-width="9" d="M27 28L43 44"/><circle cx="19" cy="19" r="16" fill="url(#sea)" stroke="#ebf2ff" stroke-width="4"/>',
  flag:['red','green','blue','gold'].map((c,i)=>`<path transform="translate(${i%2*20} ${i>1?19:0})" fill="url(#${c})" d="${i%2?'M10 7Q20 12 28 6L24 23Q14 29 6 24Z':'M10 6Q18 1 28 6L24 23Q14 18 6 23Z'}"/>`).join('')
 }
+const small=(art,x,y,scale)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+art+'</g>'
+const book='<path fill="url(#blue)" stroke="#22438c" d="M4 10L31 2L43 7V39L14 46L4 40Z"/><path fill="white" d="M7 10L31 4L39 7L14 13Z"/><path stroke="#254a99" d="M14 14V44"/><path stroke="#fff" stroke-width="2" d="M19 21L37 16M19 26L37 21M19 31L32 27"/>'
+const drive='<path fill="url(#pearl)" stroke="#454c60" d="M2 29L15 8L41 5L46 23V37L8 43L2 39Z"/><path fill="#303a4a" d="M9 31L44 26V34L9 40Z"/><circle fill="#aaff3d" cx="38" cy="31" r="2"/>'
+const key='<path d="M19 29L40 8L44 12L40 16L44 20L39 25L35 21L31 25L34 28L29 33L25 29L22 33A11 11 0 1 1 19 29Z" stroke="#995400" fill="url(#gold)" fill-rule="evenodd"/><circle fill="#fff" stroke="#b27400" cx="10" cy="39" r="3"/>'
+const wrench='<path fill="url(#pearl)" stroke="#31486a" d="M33 3A11 11 0 0 0 24 17L5 35A5 5 0 0 0 13 43L31 24A11 11 0 0 0 45 11L37 18L30 11Z"/><circle fill="white" cx="10" cy="38" r="2"/>'
+const chip='<path stroke="#6e6f72" stroke-width="3" d="M11 3V45M20 3V45M29 3V45M38 3V45M3 11H45M3 20H45M3 29H45M3 38H45"/><rect x="6" y="6" width="36" height="36" rx="3" fill="url(#green)" stroke="#2b5f2c"/><rect x="12" y="12" width="24" height="24" rx="2" fill="url(#pearl)" stroke="#555"/><rect x="17" y="17" width="14" height="14" fill="#324574"/>'
+Object.assign(icons,{
+ usage:['blue','green','gold'].map((c,i)=>'<rect x="'+(4+14*i)+'" y="'+(27-11*i)+'" width="12" height="'+(16+11*i)+'" rx="1" fill="url(#'+c+')" stroke="#545881"/>').join(''),
+ history:folder+small(icons.cron,19,18,.64),
+ backup:drive+small(folder,0,0,.61),
+ models:chip,keys:small(globe,0,0,.82)+small(key,9,6,.86),
+ appearance:monitor,
+ keyboard:'<g transform="translate(1 16) skewY(-10)"><rect width="46" height="25" rx="3" fill="url(#pearl)" stroke="#334364"/><path fill="none" stroke="#445375" stroke-width="3" stroke-dasharray="4 1" d="M3 5H43M3 10H43M3 15H43"/><path stroke="#36415e" stroke-width="3" d="M12 20H34"/></g>',
+ machines:small(monitor,0,0,.75)+small(monitor,16,15,.68),
+ system:drive+small(chip,16,0,.68),
+ about:globe+'<path fill="white" stroke="#005298" d="M20 19H28V35H31V38H17V35H20Z"/><circle cx="24" cy="12" r="4" fill="white"/>',
+ docs:book,advanced:small(chip,1,1,.78)+small(wrench,8,7,.86),
+ back:'<circle cx="24" cy="24" r="21" fill="url(#green)" stroke="#376e28"/><path fill="white" stroke="#4a9435" d="M9 24L24 10V20H38V28H24V38Z"/>'
+})
 export default Object.entries(icons).map(([key,art])=>{
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs>${defs}</defs>${art}</svg>`
  return `--icon-${key}:url("data:image/svg+xml,${encodeURIComponent(svg)}");`
