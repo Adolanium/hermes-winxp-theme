@@ -19,6 +19,16 @@ async function check(name) {
     const aligned=(a,b,label)=>{ near(label+' left',a.left,b.left);near(label+' right',a.right,b.right) }
     const middle=el=>r(el).y+r(el).height/2
     const fit=(box,outer,label)=>{if(box.left<outer.left-1||box.right>outer.right+1) failures.push([label,box.left,box.right,outer.left,outer.right])}
+    for(const frame of all('[data-slot=layout-cover],[data-slot=layout-tree]')){
+      const s=getComputedStyle(frame)
+      for(const corner of ['TopLeft','TopRight','BottomLeft','BottomRight']){
+        near(frame.dataset.slot+' '+corner,px(s['border'+corner+'Radius']),corner.startsWith('Top')?8:0)
+      }
+      for(const part of ['::before','::after']){
+        const mask=getComputedStyle(frame,part)
+        if(mask.display!=='none'&&mask.content!=='none') failures.push([frame.dataset.slot,part,'native corner mask visible'])
+      }
+    }
     if(all('.portal-sidebar-sections').length){
       const outer=rect('.portal-sidebar-sections')
       const edge={left:outer.left+1,right:outer.right-1}

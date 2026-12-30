@@ -266,7 +266,10 @@ const customCSS = `:root[data-shell=portal][data-hermes-theme=hermes-xp] {
   }
   [data-slot=composer-dock] button:is(.portal-composer-attach,.portal-composer-talk,.portal-composer-send) {border-radius:3px !important}
   [data-slot=layout-cover] {overflow:hidden}
-  [data-slot=layout-cover]::before,[data-slot=layout-cover]::after {display:none !important}
+  /* The host draws its own quarter-circle masks above both ends of the
+     tree. Only the XP frame should paint and clip the window corners. */
+  :is([data-slot=layout-cover],[data-slot=layout-tree])::before,
+  :is([data-slot=layout-cover],[data-slot=layout-tree])::after {content:none !important;display:none !important}
   [data-slot=layout-tree] {overflow:hidden !important}
   [data-slot=layout-tree] [data-zone-pane] {border-radius:0 !important}
   [data-overlay-surface][data-page-surface=true] {
